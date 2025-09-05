@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import colors from "colors";
+import userRouter from "./router/user.js";
 
 //env vers
 dotenv.config();
@@ -15,7 +16,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended:false}));
 
 //routing
-
+app.use("/user", userRouter);
 //server listen
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`.bgCyan.black);
